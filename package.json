@@ -1,6 +1,6 @@
 {
   "name": "dsh-arch-advisor-offline",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "dsh-arch-advisor-offline: fully-offline in-chat architecture consultant for DeepSeek Harness — and a standard Agent Skill for any skill-aware host (Claude Code / CodeBuddy / …). The awesome-architecture knowledge base (tutorials/templates/cases, zh+en) is bundled into the package, no network needed. · DeepSeek Harness 离线架构顾问插件，同时是标准 Agent Skill：awesome-architecture 知识库（教程/模板/案例，中英）全部打包进插件，零网络依赖。工具名带 _offline 后缀，可与在线版并存。",
   "type": "module",
   "main": "lib/index.js",
@@ -66,11 +66,11 @@
     "prepack": "node scripts/build-skill.mjs && node scripts/gen-skill-refs.mjs"
   },
   "peerDependencies": {
-    "@deepseek-ai/cordis": "~4.0.5",
-    "@deepseek-ai/dsh-tools": ">=0.2.1-rc.5"
+    "@deepseek-ai/cordis": "^4.2.0",
+    "@deepseek-ai/dsh-tools": "^0.3.0-rc.2"
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.5",
+    "dsh": "^0.3.0-rc.2",
     "node": ">=18.17"
   }
 }

@@ -35,19 +35,19 @@ export const TUT = [
   ['32-可观测性与可靠性技术栈选型', 'Observability and reliability'],
   ['33-AI基础设施技术栈选型', 'AI infrastructure'],
   ['34-技术选型决策树', 'Technology selection decision tree'],
-  ['35-AI原生组织架构', null],
-  ['36-超级个体与超级团队', null],
-  ['37-共享上下文架构', null],
-  ['38-AI工作流架构', null],
-  ['39-责任与治理架构', null],
-  ['40-AI原生组织演进路线', null],
+  ['35-AI原生组织架构', 'AI-native organizational architecture'],
+  ['36-超级个体与超级团队', 'Super individuals and super teams'],
+  ['37-共享上下文架构', 'Shared context architecture'],
+  ['38-AI工作流架构', 'AI workflow architecture'],
+  ['39-责任与治理架构', 'Accountability and governance architecture'],
+  ['40-AI原生组织演进路线', 'AI-native organization evolution roadmap'],
   ['T01-训练方案不是算法排行榜先把决策分层', 'Training plans are not an algorithm leaderboard: layer the decision first'],
-  ['术语表', null],
-  ['演进触发信号', null]
+  ['术语表', 'Architecture glossary'],
+  ['演进触发信号', 'Architecture evolution trigger signals']
 ];
 
-// Tutorial entries with English mirrors (chapters 01-34, plus the Txx topic series).
-export const TUT_EN = new Set(['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','T01']);
+// Tutorial entries with English mirrors (all tutorial chapters, appendices, and the Txx topic series).
+export const TUT_EN = new Set(['01','02','03','04','05','06','07','08','09','10','11','12','13','14','15','16','17','18','19','20','21','22','23','24','25','26','27','28','29','30','31','32','33','34','35','36','37','38','39','40','T01','术语表','演进触发信号']);
 
 // Templates: [slug, zh, en, keywords]
 export const TPL = [

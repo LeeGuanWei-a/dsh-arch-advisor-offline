@@ -50,7 +50,7 @@ function catalogMarkdown() {
     L.push(`| ${cell(id)} | ${cell(no)} | ${cell(zhTitle(base))} | ${cell(en)} | ${hasEn(base) ? '有' : '无'} | \`tutorial/${base}.md\` |`);
   }
   L.push('');
-  L.push('术语表 / 演进触发信号是单篇专题，无编号、无英文版；演进触发信号与教程 20 章配合使用。');
+  L.push('术语表 / 演进触发信号是单篇专题，无编号，均提供英文版；演进触发信号与教程 20 章配合使用。');
   L.push('');
 
   L.push('## 模板 templates/（31 个 + 1 个专题入口）');

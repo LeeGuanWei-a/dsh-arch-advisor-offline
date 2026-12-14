@@ -156,8 +156,8 @@ function parseRef(rawRef) {
 }
 
 function tutPath(no) {
-  if (no === 'g') return { zh: 'tutorial/术语表.md', en: null, zhName: '术语表' };
-  if (no === 's') return { zh: 'tutorial/演进触发信号.md', en: null, zhName: '演进触发信号' };
+  if (no === 'g') return { zh: 'tutorial/术语表.md', en: 'en/tutorial/术语表.md', zhName: '术语表', enName: 'Architecture glossary' };
+  if (no === 's') return { zh: 'tutorial/演进触发信号.md', en: 'en/tutorial/演进触发信号.md', zhName: '演进触发信号', enName: 'Architecture evolution trigger signals' };
   const base = TUT.find((r) => r[0].split('-')[0] === no);
   if (!base) return null;
   return { zh: 'tutorial/' + base[0] + '.md', en: tutHasEn(base[0]) ? 'en/tutorial/' + base[0] + '.md' : null, zhName: zhTitle(base[0]), enName: base[1] };
@@ -358,7 +358,7 @@ export function createAdvisor(options = {}) {
     L.push('🧭 Awesome Architecture 知识库 — 架构优先的系统设计（只讲判断，不讲语法）');
     L.push(`来源: ${SRC_REPO} （MIT，中英双语；离线打包，无需联网）\n`);
     if (sec === 'all' || sec === 'tutorial') {
-      L.push('📚 教程 tutorial/ — 像架构师一样思考（40 章 + T01 基础模型训练决策专题 + 术语表 + 演进触发信号；01-34 与 T01 有英文版）');
+      L.push('📚 教程 tutorial/ — 像架构师一样思考（40 章 + T01 基础模型训练决策专题 + 术语表 + 演进触发信号；全部条目均有英文版）');
       [
         ['01-03', '建立思维：为什么先有架构思维 / 思考框架 / 读懂与画好架构图'],
         ['04-06', '工具箱：十大架构模式 / 数据与状态 / 质量属性与取舍'],
@@ -370,7 +370,7 @@ export function createAdvisor(options = {}) {
         ['35-40', 'AI原生组织：组织架构 / 超级个体 / 共享上下文 / 工作流 / 责任治理 / 演进路线'],
         ['T01', '基础模型训练决策专题：训练方案不按算法新旧排队，先把决策分层（中英双语）'],
       ].forEach((st) => L.push('  ▪ ' + st[0] + '  ' + st[1]));
-      L.push('  另: 术语表 / 演进触发信号（配合 20 章）\n');
+      L.push('  另: 术语表 / 演进触发信号（配合 20 章；均含英文版）\n');
     }
     if (sec === 'all' || sec === 'template') {
       L.push('🗺️ 模板 templates/ — 真实系统架构地图（31 个正式模板 + 专题入口，均有英文版）');

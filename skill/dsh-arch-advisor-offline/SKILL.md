@@ -7,7 +7,7 @@ license: MIT
 
 # 离线架构顾问（awesome-architecture）
 
-本 skill 把 [awesome-architecture](https://github.com/study8677/awesome-architecture) 的知识库打包在本地（`content/`，163 个 Markdown，中英双语），用来做三件事：**把想法映射到现成架构**、**分阶段把方案推完整**、**产出可交付的架构文档**。
+本 skill 把 [awesome-architecture](https://github.com/study8677/awesome-architecture) 的知识库打包在本地（`content/`，173 个 Markdown，中英双语），用来做三件事：**把想法映射到现成架构**、**分阶段把方案推完整**、**产出可交付的架构文档**。
 
 它与同名 DSH 插件同源：下面命令的输出，和宿主里 `arch_ask_offline` / `arch_docs_offline` 等工具逐字一致。命令只是手段，**判断依据永远来自知识库正文**。
 
@@ -145,7 +145,7 @@ node <skill>/scripts/arch.mjs search RAG --kind template    # 目录检索，拿
 
 | 目录 | 内容 | 说明 |
 | --- | --- | --- |
-| `content/tutorial/` | 40 章 + T01 专题 + 术语表 + 演进触发信号 | 架构判断力的主干；01-34 与 T01 有英文版 |
+| `content/tutorial/` | 40 章 + T01 专题 + 术语表 + 演进触发信号 | 架构判断力的主干；全部条目均有英文版 |
 | `content/templates/` | 31 个模板 + 1 个专题入口 | 每篇固定结构：解决什么问题→部件与数据流→关键决策与权衡→规模化死点→演进路线→真实产品 |
 | `content/cases/` | 6 个案例 | 从 0 到上线到真实压力的完整推演 |
 | `content/en/` | 英文镜像 | 同一路径去掉 `en/` 前缀即为中文版 |
@@ -172,7 +172,7 @@ node <skill>/scripts/arch.mjs search RAG --kind template    # 目录检索，拿
 | `找到了 lib/cli.js 但缺少 content/` | 同上，缺的是知识库目录；优先整目录重新复制 |
 | `ARCH_ADVISOR_ROOT` 设了却仍报错 | 它要指向**含 `lib/` 与 `content/` 的目录**，不是 skill 子目录 |
 | `该条目内容未包含在当前离线包中` | 上游新增内容尚未打包；改用 `search` 在目录层找相邻条目，或提示用户升级包 |
-| `该条目不提供英文版` | 只有 01-34 教程、T01、全部模板/案例有英文；改 `--lang zh` |
+| `该条目不提供英文版` | 当前快照所有教程/专题/术语表/演进触发信号、模板/案例均有英文版；仍遇到时改用 `--lang zh` 读中文 |
 | 检索无命中 | 换更宽关键词 / `roadmap` 看全库；实在没有就说明未覆盖 |
 | 文档骨架被拒（`⛔ 未确认文档体系`） | 这是设计意图：先问用户选 A 旧版还是 B 国标，再带 `--spec` 重调 |
 
@@ -182,4 +182,4 @@ node <skill>/scripts/arch.mjs search RAG --kind template    # 目录检索，拿
 - `references/docs-gbt.md`：GB/T 8567—2006 的 25 类文档（编号 / 简称 / 阶段 / 代码策略）+ 裁剪建议 + 与旧版 5 类的映射。
 - `references/workflows.md`：两条触发规则的完整原文（文档体系 Q1/Q2、五步落盘流程、六阶段设计的问题清单与完成标准），当 SKILL.md 的摘要不够用时再读。
 
-> 内容快照：awesome-architecture `96226d2`（2026-09-21，MIT）。上游更新后需升级本 skill 才能拿到新内容。
+> 内容快照：awesome-architecture `5e44839`（2026-12-13，MIT）。上游更新后需升级本 skill 才能拿到新内容。

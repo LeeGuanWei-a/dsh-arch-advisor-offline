@@ -42,17 +42,17 @@
 | tutorial:32 | 32 | 可观测性与可靠性技术栈选型 | Observability and reliability | 有 | `tutorial/32-可观测性与可靠性技术栈选型.md` |
 | tutorial:33 | 33 | AI基础设施技术栈选型 | AI infrastructure | 有 | `tutorial/33-AI基础设施技术栈选型.md` |
 | tutorial:34 | 34 | 技术选型决策树 | Technology selection decision tree | 有 | `tutorial/34-技术选型决策树.md` |
-| tutorial:35 | 35 | AI原生组织架构 | — | 无 | `tutorial/35-AI原生组织架构.md` |
-| tutorial:36 | 36 | 超级个体与超级团队 | — | 无 | `tutorial/36-超级个体与超级团队.md` |
-| tutorial:37 | 37 | 共享上下文架构 | — | 无 | `tutorial/37-共享上下文架构.md` |
-| tutorial:38 | 38 | AI工作流架构 | — | 无 | `tutorial/38-AI工作流架构.md` |
-| tutorial:39 | 39 | 责任与治理架构 | — | 无 | `tutorial/39-责任与治理架构.md` |
-| tutorial:40 | 40 | AI原生组织演进路线 | — | 无 | `tutorial/40-AI原生组织演进路线.md` |
+| tutorial:35 | 35 | AI原生组织架构 | AI-native organizational architecture | 有 | `tutorial/35-AI原生组织架构.md` |
+| tutorial:36 | 36 | 超级个体与超级团队 | Super individuals and super teams | 有 | `tutorial/36-超级个体与超级团队.md` |
+| tutorial:37 | 37 | 共享上下文架构 | Shared context architecture | 有 | `tutorial/37-共享上下文架构.md` |
+| tutorial:38 | 38 | AI工作流架构 | AI workflow architecture | 有 | `tutorial/38-AI工作流架构.md` |
+| tutorial:39 | 39 | 责任与治理架构 | Accountability and governance architecture | 有 | `tutorial/39-责任与治理架构.md` |
+| tutorial:40 | 40 | AI原生组织演进路线 | AI-native organization evolution roadmap | 有 | `tutorial/40-AI原生组织演进路线.md` |
 | tutorial:T01 | T01 | 训练方案不是算法排行榜先把决策分层 | Training plans are not an algorithm leaderboard: layer the decision first | 有 | `tutorial/T01-训练方案不是算法排行榜先把决策分层.md` |
-| tutorial:g | — | 术语表 | — | 无 | `tutorial/术语表.md` |
-| tutorial:s | — | 演进触发信号 | — | 无 | `tutorial/演进触发信号.md` |
+| tutorial:g | — | 术语表 | Architecture glossary | 有 | `tutorial/术语表.md` |
+| tutorial:s | — | 演进触发信号 | Architecture evolution trigger signals | 有 | `tutorial/演进触发信号.md` |
 
-术语表 / 演进触发信号是单篇专题，无编号、无英文版；演进触发信号与教程 20 章配合使用。
+术语表 / 演进触发信号是单篇专题，无编号，均提供英文版；演进触发信号与教程 20 章配合使用。
 
 ## 模板 templates/（31 个 + 1 个专题入口）
 

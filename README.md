@@ -18,22 +18,22 @@
 
 | 项 | 版本 | 说明                    |
 | --- | --- |-----------------------|
-| **DeepSeek Harness** | **0.2.1-rc.5** | 本版（0.4.0）实际验证的宿主版本    |
-| `@deepseek-ai/cordis` | `~4.0.5` | `peerDependencies` 声明 |
-| `@deepseek-ai/dsh-tools` | `>=0.2.1-rc.5` | `peerDependencies` 声明 |
-| `engines.dsh` | `>=0.2.1-rc.5` | 低于此版本安装会被拦截 |
+| **DeepSeek Harness** | **0.3.0-rc.2** | 本版（0.5.0）实际验证的宿主版本    |
+| `@deepseek-ai/cordis` | `^4.2.0` | `peerDependencies` 声明 |
+| `@deepseek-ai/dsh-tools` | `^0.3.0-rc.2` | `peerDependencies` 声明 |
+| `engines.dsh` | `^0.3.0-rc.2` | 仅支持 0.3.x，不符合会被拦截 |
 
-**为什么是这个下限**：插件只用到三个公开 API —— `defineTool`、`ctx.tools.register`、`ctx.systemPrompt.section`，三者在 0.2.1-rc.5 中签名未变，因此本版按该版本验证并声明。
+**为什么是这个下限**：插件只用到三个公开 API —— `defineTool`、`ctx.tools.register`、`ctx.systemPrompt.section`；本版按 DSH 0.3.0-rc.2 验证并声明，并给工具加上 `host: 'independent'`，以便在 DSH 0.3 的执行主机（execution host）选择下继续可用。
 
-**注意 semver 陷阱**：`dsh-tools` 的 peer 范围必须写成 `>=0.2.1-rc.5`。写成 `>=0.1.0` 这类普通范围时，npm 的语义是**不匹配任何预发布版**（预发布只在同 `major.minor.patch` 三元组的范围内才被接受），会导致 0.2.1-rc.5 环境安装报 peer 冲突。
+**注意 semver 陷阱**：`dsh-tools` 的 peer 范围写成 `^0.3.0-rc.2`（`engines.dsh` 也写同一范围）。若写成 `>=0.1.0` 这类普通范围，npm 的语义是**不匹配 0.3.0-rc.2 这类预发布版**（预发布只在同 `major.minor.patch` 三元组的范围内才被接受），容易导致 peer 校验失败。
 
-**更低版本**：0.1.x / 0.2.0 未做验证，`engines` 会拦截。确实需要旧版时，可临时移除 `engines.dsh` 后自行测试，但 `defineTool` / `systemPrompt.section` 若在旧版有差异需自行适配。
+**其他版本**：低于 0.3.0-rc.2 的版本（0.1.x / 0.2.x）未验证，`engines.dsh` 会拦截；0.4.0 及以上也不在当前声明范围。确实需要旧版时，可临时移除 `engines.dsh` 后自行测试，但 `defineTool` / `systemPrompt.section` 若在旧版有差异需自行适配。
 
-**验证方式**（2026-11-05，Windows + DSH 0.2.1-rc.5）：
+**验证方式**（2026-12-14，Windows + DSH 0.3.0-rc.2）：
 
-1. `node --check lib/index.js lib/docs-gbt.js` 语法通过；
-2. 用假 ctx 跑 `apply()`，确认注册 7 个工具、2 段 prompt section；
-3. 冒烟四个分支：`docType="list"`、`docType="SRS"`、`docType="prd"`（应返回迁移提示）、`arch_version_offline`。
+1. `node --check` 检查 `lib/` 与 `scripts/` 全部模块通过；
+2. 用 DSH 0.3.0-rc.2 自带的 `@deepseek-ai/dsh-tools`（`defineTool`）和假 ctx 跑 `apply()`，确认注册 7 个工具、2 段 prompt section，工具均声明 `host: 'independent'`；
+3. `node scripts/smoke.mjs` 通过（核心能力、文档骨架、skill 自包含副本）。
 
 ## 7 个工具（全部 _offline 后缀）
 
@@ -94,7 +94,7 @@ dsh plugin --profile web add dsh-arch-advisor-offline
 ## 作为 Agent Skill 使用（v0.4.0 新增）
 
 DSH 之外的宿主（Claude Code、CodeBuddy、其他支持 Agent Skills 的客户端）走 skill 入口：
-`skill/dsh-arch-advisor-offline/`，内含 `SKILL.md`、`scripts/arch.mjs`、`references/`，以及**自包含的** `lib/`（CLI 实现）与 `content/`（知识库，163 篇 md，约 3.5MB）。
+`skill/dsh-arch-advisor-offline/`，内含 `SKILL.md`、`scripts/arch.mjs`、`references/`，以及**自包含的** `lib/`（CLI 实现）与 `content/`（知识库，173 篇 md，约 3.5MB）。
 
 ### 安装：复制 skill 目录即可（v0.4.0 起自包含）
 
@@ -132,7 +132,7 @@ ln -s /path/to/dsh-arch-advisor-offline/skill/dsh-arch-advisor-offline ~/.claude
 ### 验证
 
 ```sh
-node <技能目录>/scripts/arch.mjs where      # 打印知识库根、包根、163 篇 md 的统计
+node <技能目录>/scripts/arch.mjs where      # 打印知识库根、包根、173 篇 md 的统计
 node <技能目录>/scripts/arch.mjs search 支付系统
 ```
 
@@ -172,9 +172,9 @@ awesome-architecture 约一两周更新一次。更新本离线包：
 2. 重新同步 content/（`sync-content` 由作者执行）：把 `tutorial/ cases/ templates/ en/` 及顶层 md 复制回 `content/`
 3. 升版本号 → 发布
 
-**当前快照**：同步自上游 commit `96226d2`（2026-09-21，*为每个页面注入 canonical 与 Open Graph/Twitter 元数据 (#46)*）。
-本次逐文件与上游核对并同步了教程 / 模板 / 案例全部正文。其中**实质性更新**的是：T01「基础模型训练决策专题」中英文（新增）、`tutorial/README.md`、`en/tutorial/README.md`、`README.md`、`README_en.md`、`templates/ai-gateway/README.md`、`en/templates/ai-gateway/README.md`（补 Bifrost）；其余文件逐行核对后确认已与上游一致，未改写。
-行尾说明：被更新过的文件为 LF，未改动的文件保持原 CRLF；`lib/index.js` 的目录解析（`outline()`）已同时兼容 CRLF 与 LF。
+**当前快照**：同步自上游 commit `5e44839`（2026-12-13，*feat(site): publish interactive architecture reader and bilingual diagrams*），包含 `7f5e689`、`ed6505f` 的内容更新。
+本次逐文件与上游核对，更新/补齐 66 个知识文件。主要变化：补齐英文版教程 35-40 章、术语表与演进触发信号，新增英文模板索引与 AI 原生组织专题入口，补齐英文 02-09 章随堂测验，并同步 542 处站内链接及 README/索引等文档。
+行尾说明：本次新写入的文件统一为 LF，未变动的文件保持原有行尾；`lib/core.js` 的目录解析（`outline()`）已同时兼容 CRLF 与 LF。
 
 > 需要作者提供一个一键同步脚本的话，说明即可。
 
@@ -211,7 +211,7 @@ A：避免与在线版同名工具重复注册冲突；两版可同时安装按�
 A：会——冻结在打包时刻。上游更新后更新本插件即可（见"内容更新"）。
 
 **Q：对 dsh 版本要求？**
-A：**DSH ≥ 0.2.1-rc.5**（cordis 4.0.5、dsh-tools 0.2.1-rc.5 验证通过）。见上方「适配的 DSH 版本」。安装时 `engines.dsh` 与 peer 校验会自动拦截过旧 host；注意 `dsh-tools` 的 peer 必须写成 `>=0.2.1-rc.5`，普通范围（如 `>=0.1.0`）不接受预发布版。
+A：**DSH 0.3.0-rc.2**（cordis 4.2.0、dsh-tools 0.3.0-rc.2 验证通过；`engines.dsh: ^0.3.0-rc.2` 对应 0.3.x）。见上方「适配的 DSH 版本」。安装时 `engines.dsh` 与 peer 校验会自动拦截不兼容的 host；注意 `dsh-tools` 的 peer 写成 `^0.3.0-rc.2`，普通范围（如 `>=0.1.0`）不接受预发布版。
 
 **Q：为什么说"想一个方案"时，它有时不调用工具？**
 A：工具是否被调用最终由模型决定；插件能控制的只有两件事——注册工具、往系统提示注入触发规则。本插件注入了两条规则：
@@ -243,9 +243,9 @@ at runtime.
   usable from Claude Code, CodeBuddy and any skill-aware host. Both shapes share
   `lib/core.js`, so results are identical.
 
-**Requirements**: DeepSeek Harness **0.2.1-rc.5** or later (verified with cordis 4.0.5
-and dsh-tools 0.2.1-rc.5). Declared via `engines.dsh: ">=0.2.1-rc.5"` and peer ranges
-`@deepseek-ai/cordis ~4.0.5` / `@deepseek-ai/dsh-tools >=0.2.1-rc.5`.
+**Requirements**: DeepSeek Harness **0.3.0-rc.2** (verified with cordis 4.2.0
+and dsh-tools 0.3.0-rc.2; supports the 0.3.x line). Declared via `engines.dsh: "^0.3.0-rc.2"` and peer ranges
+`@deepseek-ai/cordis ^4.2.0` / `@deepseek-ai/dsh-tools ^0.3.0-rc.2`.
 
 **Documents (v0.3.3)**: `arch_docs_offline` now returns skeletons for the **25 document
 types of GB/T 8567—2006**, each with a hard code policy (SSDD/SRS = no code; SDD =
@@ -282,7 +282,7 @@ mklink /J "%USERPROFILE%\.claude\skills\dsh-arch-advisor-offline" "D:\path\to\ds
 package's `lib/` or `content/`; `npm run smoke` fails on any drift. Verify with:
 
 ```sh
-node <skill-dir>/scripts/arch.mjs where     # prints the knowledge-base root + 163 markdown files
+node <skill-dir>/scripts/arch.mjs where     # prints the knowledge-base root + 173 markdown files
 ```
 
 Skill commands (`where / roadmap / search / read / ask / design / docs / version`) mirror the
